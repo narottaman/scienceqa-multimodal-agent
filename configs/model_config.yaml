@@ -1,0 +1,24 @@
+# ── Model ─────────────────────────────────────────────────────────────────────
+model_name_or_path: "Qwen/Qwen2-VL-7B-Instruct"
+trust_remote_code: true
+torch_dtype: "bfloat16"       # A100 supports bf16 natively
+attn_implementation: "flash_attention_2"
+
+# ── Quantization (keep OFF for SFT; ON for inference-only runs) ───────────────
+load_in_4bit: false
+load_in_8bit: false
+bnb_4bit_compute_dtype: "bfloat16"
+bnb_4bit_quant_type: "nf4"
+bnb_4bit_use_double_quant: true
+
+# ── Memory budget (A100 80GB) ─────────────────────────────────────────────────
+# Qwen2-VL-7B bf16 weights: ~14 GB
+# LoRA adapters:             ~0.5 GB
+# Activations + optimizer:  ~30 GB
+# Vision encoder:            ~4 GB
+# Headroom for sequences:   ~31 GB
+# Total:                    ~80 GB  ← fits tight but clean
+
+# ── Paths ─────────────────────────────────────────────────────────────────────
+hf_cache_dir: "/scratch/ngangada/hf_cache"
+output_dir: "/scratch/ngangada/portfolio/scienceqa-multimodal-agent/outputs"

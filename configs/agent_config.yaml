@@ -1,0 +1,32 @@
+# ── ReAct Agent config ────────────────────────────────────────────────────────
+max_steps: 8                   # max think→act→observe cycles
+max_new_tokens_per_step: 256
+temperature: 0.1
+do_sample: true
+
+# ── Tools ─────────────────────────────────────────────────────────────────────
+tools:
+  image_analyzer:
+    enabled: true
+    model: "Qwen/Qwen2-VL-7B-Instruct"
+    max_new_tokens: 256
+  calculator:
+    enabled: true
+    timeout_seconds: 5
+  code_executor:
+    enabled: true
+    timeout_seconds: 10
+    allowed_imports:
+      - math
+      - statistics
+      - sympy
+      - numpy
+
+# ── Memory ────────────────────────────────────────────────────────────────────
+memory:
+  max_observations: 10
+  truncate_strategy: "fifo"    # drop oldest observations first
+
+# ── Logging ───────────────────────────────────────────────────────────────────
+wandb_project: "scienceqa-multimodal-agent"
+log_traces: true               # log full ReAct traces to W&B
